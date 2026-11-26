@@ -48,7 +48,7 @@ inactive-color = '#00000000'
 exclude-apps = []
 
 [[rules]]
-app-name = '^(?!.*\b(ghostty|chrome|rex)\b).*$'
+app-name = '^(?!.*\b(ghostty|chrome|rex|t3 code)\b).*$'
 run = 'layout floating'
 
 [[rules]]
