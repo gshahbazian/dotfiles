@@ -37,7 +37,7 @@ outer.top = 32
 outer.bottom = 32
 
 [display.built-in]
-single-group.max-width = 1400
+single-group.max-width = 1600
 gaps.outer.left = 12
 gaps.outer.right = 12
 gaps.outer.top = 4
