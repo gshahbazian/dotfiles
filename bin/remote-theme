@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+
+# Apply a Ghostty theme to the current Rex terminal.
+# Usage, in the remote machine's ~/.zshrc or ~/.bashrc:
+#   remote-theme "Catppuccin Frappe"
+#   remote-theme  # Use the embedded Kanagawa Wave theme.
+# On a host without Ghostty, put named theme files in
+# ${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes.
+
+if [[ $TERM_PROGRAM != rex || ! -t 1 ]]; then
+  exit 0
+fi
+
+find_theme() {
+  local theme_name=$1 theme_dir
+  local theme_dirs=("${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes")
+
+  if [[ -n ${GHOSTTY_RESOURCES_DIR:-} ]]; then
+    theme_dirs+=("$GHOSTTY_RESOURCES_DIR/themes")
+  fi
+
+  theme_dirs+=(
+    "/Applications/Ghostty.app/Contents/Resources/ghostty/themes"
+    "/usr/local/share/ghostty/themes"
+    "/usr/share/ghostty/themes"
+  )
+
+  for theme_dir in "${theme_dirs[@]}"; do
+    if [[ -f $theme_dir/$theme_name && -r $theme_dir/$theme_name ]]; then
+      printf '%s\n' "$theme_dir/$theme_name"
+      return
+    fi
+  done
+
+  return 1
+}
+
+emit_theme() {
+  LC_ALL=C awk -F '[[:space:]]*=[[:space:]]*' '
+    function hex_color(value) {
+      sub(/^#/, "", value)
+      if (length(value) == 6 && value ~ /^[0-9a-fA-F]+$/) {
+        return "#" value
+      }
+      return ""
+    }
+
+    function add_color(key, color) {
+      if (color != "") {
+        colors = colors separator key "=" color
+        separator = ";"
+      }
+    }
+
+    function osc(code, value) {
+      if (value != "") {
+        printf "%c]%d;%s%c\\", 27, code, value, 27
+      }
+    }
+
+    {
+      sub(/^[[:space:]]+/, "")
+      sub(/[[:space:]]+$/, "")
+    }
+
+    $1 == "palette" && NF == 3 && $2 ~ /^[0-9]+$/ && $2 + 0 <= 255 {
+      palette[$2 + 0] = hex_color($3)
+    }
+
+    NF == 2 && $1 ~ /^(foreground|background|cursor-color|cursor-text|selection-background|selection-foreground)$/ {
+      named[$1] = hex_color($2)
+    }
+
+    END {
+      for (i = 0; i < 256; i++) {
+        add_color(i, palette[i])
+      }
+      add_color("foreground", named["foreground"])
+      add_color("background", named["background"])
+      add_color("cursor", named["cursor-color"])
+      add_color("cursor_text", named["cursor-text"])
+      add_color("selection_background", named["selection-background"])
+      add_color("selection_foreground", named["selection-foreground"])
+
+      if (colors == "") {
+        exit 1
+      }
+
+      osc(21, colors)
+      osc(10, named["foreground"])
+      osc(11, named["background"])
+      osc(12, named["cursor-color"])
+    }
+  '
+}
+
+if [[ $# -eq 0 ]]; then
+  emit_theme <<'THEME'
+palette = 0=#090618
+palette = 1=#c34043
+palette = 2=#76946a
+palette = 3=#c0a36e
+palette = 4=#7e9cd8
+palette = 5=#957fb8
+palette = 6=#6a9589
+palette = 7=#c8c093
+palette = 8=#727169
+palette = 9=#e82424
+palette = 10=#98bb6c
+palette = 11=#e6c384
+palette = 12=#7fb4ca
+palette = 13=#938aa9
+palette = 14=#7aa89f
+palette = 15=#dcd7ba
+foreground = #dcd7ba
+background = #1f1f28
+cursor-color = #dcd7ba
+cursor-text = #1f1f28
+selection-background = #dcd7ba
+selection-foreground = #1f1f28
+THEME
+  exit $?
+fi
+
+if [[ $# -ne 1 || -z $1 || $1 == */* ]]; then
+  printf 'Usage: remote-theme [theme name]\n' >&2
+  exit 1
+fi
+
+if ! theme_file=$(find_theme "$1"); then
+  printf 'remote-theme: theme "%s" not found\n' "$1" >&2
+  exit 1
+fi
+
+if ! emit_theme < "$theme_file"; then
+  printf 'remote-theme: could not load colors from "%s"\n' "$theme_file" >&2
+  exit 1
+fi
