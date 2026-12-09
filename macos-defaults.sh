@@ -59,6 +59,46 @@ defaults write com.apple.dock mru-spaces -bool false
 defaults write com.apple.dock workspaces-auto-swoosh -bool false
 defaults write com.apple.spaces spans-displays -bool false
 
+# Exclude noisy folders from Spotlight
+# Spotlight exclusions need sudo, and the terminal needs Full Disk Access.
+private_folders=(
+  "$HOME/Library/Caches"
+  "$HOME/Library/pnpm"
+  "$HOME/Library/Application Support/Claude"
+  "$HOME/Library/Application Support/Codex"
+  "$HOME/Library/Application Support/Cursor"
+  "$HOME/Library/Application Support/Antigravity"
+  "$HOME/.claude"
+  "$HOME/.codex"
+  "$HOME/.cursor"
+  "$HOME/.gemini"
+  "$HOME/.grok"
+)
+
+spotlight_config="/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist"
+plistbuddy="/usr/libexec/PlistBuddy"
+
+if sudo "$plistbuddy" -c "Print" "$spotlight_config" >/dev/null 2>&1; then
+  sudo "$plistbuddy" -c "Print :Exclusions" "$spotlight_config" >/dev/null 2>&1 ||
+    sudo "$plistbuddy" -c "Add :Exclusions array" "$spotlight_config"
+
+  current_exclusions=$(sudo "$plistbuddy" -c "Print :Exclusions" "$spotlight_config" | sed 's/^ *//')
+  spotlight_changed=false
+
+  for folder in "${private_folders[@]}"; do
+    if ! grep -Fxq "$folder" <<<"$current_exclusions"; then
+      sudo "$plistbuddy" -c "Add :Exclusions: string $folder" "$spotlight_config"
+      spotlight_changed=true
+    fi
+  done
+
+  if [ "$spotlight_changed" = true ]; then
+    sudo launchctl kickstart -k system/com.apple.metadata.mds
+  fi
+else
+  echo "Skipping Spotlight exclusions: can't read $spotlight_config (grant the terminal Full Disk Access)" >&2
+fi
+
 # Restart affected apps
 killall Dock
 killall Finder
