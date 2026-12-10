@@ -14,4 +14,4 @@
          .'         .,.
 ```
 
-Requires nvim 0.12+
+Requires nvim 0.13+

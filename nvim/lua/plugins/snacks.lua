@@ -48,6 +48,11 @@ Snacks.setup({
       },
     },
   },
+  styles = {
+    dashboard = {
+      wo = { scrolloff = 0 },
+    },
+  },
   dashboard = {
     width = 20,
     preset = {

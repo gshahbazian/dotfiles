@@ -111,6 +111,13 @@ vim.api.nvim_create_autocmd("User", {
 })
 
 vim.api.nvim_create_autocmd("User", {
+  pattern = "MiniFilesWindowUpdate",
+  callback = function(event)
+    vim.wo[event.data.win_id].scrolloff = 0
+  end,
+})
+
+vim.api.nvim_create_autocmd("User", {
   pattern = "MiniFilesExplorerOpen",
   callback = function()
     MiniFiles.set_bookmark("w", vim.fn.getcwd, { desc = "Working directory" })
@@ -201,10 +208,6 @@ require("gitsigns").setup({
     end, "Diff This ~")
     map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", "GitSigns Select Hunk")
   end,
-})
-
-require("stay-centered").setup({
-  skip_filetypes = { "snacks_dashboard", "minifiles" },
 })
 
 require("persistence").setup()

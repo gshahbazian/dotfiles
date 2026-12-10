@@ -1,18 +1,9 @@
 local backdrop = require("utils.backdrop")
 
--- check if we need to reload the file when it changed
-vim.api.nvim_create_autocmd({ "FocusGained" }, {
-  callback = function()
-    if vim.o.buftype ~= "nofile" then
-      vim.cmd("checktime")
-    end
-  end,
-})
-
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 

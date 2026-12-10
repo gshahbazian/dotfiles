@@ -27,6 +27,8 @@ vim.opt.mousescroll = "ver:1,hor:0"
 vim.opt.nrformats = "unsigned"
 vim.opt.number = true
 vim.opt.ruler = false
+vim.opt.scrolloff = 99
+vim.opt.scrolloffpad = 1
 vim.opt.shiftround = true
 vim.opt.shiftwidth = 2
 vim.opt.shortmess:append({ W = true, I = true, c = true })
@@ -43,6 +45,7 @@ vim.opt.splitright = true
 vim.opt.tabstop = 4
 vim.opt.timeoutlen = 300
 vim.opt.undofile = true
+vim.opt.updatetime = 300
 vim.opt.winborder = "single"
 vim.opt.wrap = false
 
