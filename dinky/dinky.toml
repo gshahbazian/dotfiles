@@ -45,9 +45,9 @@ gaps.outer.bottom = 12
 
 [borders]
 enabled = true
-width = 3
+width = 0
+active-width = 3
 active-color = '#fffaf3e6'
-inactive-color = '#00000000'
 exclude-apps = []
 
 [[rules]]
