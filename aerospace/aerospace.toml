@@ -5,7 +5,7 @@
 config-version = 2
 
 after-startup-command = [
-  'exec-and-forget ~/.local/bin/borders width=6.0 hidpi=on active_only=on active_color=0xe6fffaf3'
+  'exec-and-forget ~/.local/bin/borders width=3.0 position=outside hidpi=on active_only=on active_color=0xffffffff'
 ]
 
 # start aerospace at login
@@ -170,7 +170,7 @@ on-window-detected = [
   esc = ['reload-config', 'mode main']
   r = ['flatten-workspace-tree', 'mode main'] # reset layout
   backspace = ['close-all-windows-but-current', 'mode main']
-  b = ['exec-and-forget ~/.local/bin/borders width=6.0 hidpi=on active_only=on active_color=0xe6fffaf3', 'mode main']
+  b = ['exec-and-forget ~/.local/bin/borders width=3.0 position=outside hidpi=on active_only=on active_color=0xffffffff', 'mode main']
 
   # sticky is not yet supported https://github.com/nikitabobko/aerospace/issues/2
   #s = ['layout sticky tiling', 'mode main']
