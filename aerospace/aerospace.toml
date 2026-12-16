@@ -89,7 +89,7 @@ on-window-detected = [
   outer.left      =  [{ monitor."built-in" = 12 }, 16]
   outer.right     =  [{ monitor."built-in" = 12 }, 16]
   outer.bottom    =  [{ monitor."built-in" = 12 }, 32]
-  outer.top       =  [{ monitor."built-in" = 4 }, 32]
+  outer.top       =  [{ monitor."built-in" = 8 }, 32]
 
 # 'main' binding mode declaration
 # see: https://nikitabobko.github.io/aerospace/guide#binding-modes
@@ -168,12 +168,10 @@ on-window-detected = [
 # see: https://nikitabobko.github.io/aerospace/guide#binding-modes
 [mode.service.binding]
   esc = ['reload-config', 'mode main']
-  r = ['flatten-workspace-tree', 'mode main'] # reset layout
+  r = ['flatten-workspace-tree', 'mode main']
   backspace = ['close-all-windows-but-current', 'mode main']
+  equal = ['balance-sizes', 'mode main']
   b = ['exec-and-forget ~/.local/bin/borders width=3.0 position=outside hidpi=on active_only=on active_color=0xffffffff', 'mode main']
-
-  # sticky is not yet supported https://github.com/nikitabobko/aerospace/issues/2
-  #s = ['layout sticky tiling', 'mode main']
 
 [workspace-to-monitor-force-assignment]
   G = ['secondary', 'main']
