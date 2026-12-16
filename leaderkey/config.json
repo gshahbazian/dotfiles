@@ -36,20 +36,6 @@
       "key": "l",
       "label": "quicklinks",
       "type": "group"
-    },
-    {
-      "actions": [
-        {
-          "key": "b",
-          "label": "balance sizes",
-          "type": "command",
-          "value": "/Users/gabe/.local/bin/dinky balance-sizes"
-        }
-      ],
-      "key": "w",
-      "label": "dinky",
-      "type": "group",
-      "global_shortcut": "command+shift+option+control+;"
     }
   ],
   "type": "group"
