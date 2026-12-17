@@ -31,8 +31,6 @@ ai.setup({
     U = ai.gen_spec.function_call({ name_pattern = "[%w_]" }),
     -- diagnostic
     D = extra_ai_spec.diagnostic(),
-    -- entire buffer
-    g = extra_ai_spec.buffer(),
   },
 
   -- use the default lsp an/in
@@ -43,17 +41,3 @@ ai.setup({
     inside_last = "iL",
   },
 })
-
-require("mini.surround").setup({
-  mappings = {
-    add = "gsa",
-    delete = "gsd",
-    find = "gsf",
-    find_left = "gsF",
-    highlight = "gsh",
-    replace = "gsr",
-    update_n_lines = "gsn",
-  },
-})
-
-require("ts-comments").setup()

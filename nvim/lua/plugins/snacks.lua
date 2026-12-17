@@ -2,7 +2,6 @@ Snacks.setup({
   bigfile = {},
   quickfile = {},
   indent = {},
-  input = {},
   scope = {},
   words = {},
   statuscolumn = {},

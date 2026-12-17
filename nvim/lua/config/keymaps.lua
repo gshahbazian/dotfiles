@@ -19,8 +19,8 @@ vim.keymap.set("v", "<A-j>", [[:<C-u>execute "'<,'>move '>+" . v:count1<cr>gv=gv
 vim.keymap.set("v", "<A-k>", [[:<C-u>execute "'<,'>move '<-" . (v:count1 + 1)<cr>gv=gv]], { desc = "Move Up" })
 
 -- buffers
-vim.keymap.set("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
-vim.keymap.set("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
+vim.keymap.set("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+vim.keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 vim.keymap.set("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 vim.keymap.set("n", "<leader>bd", function()
   Snacks.bufdelete()
@@ -56,7 +56,6 @@ end, { desc = "Clear Multicursors" })
 vim.keymap.set({ "n", "x" }, "<leader>cf", function()
   require("conform").format({ bufnr = 0 })
 end, { desc = "Format" })
-vim.keymap.set("n", "<leader>cr", "<cmd>lsp restart<cr>", { desc = "Restart LSP" })
 
 -- diagnostic
 local function diagnostic_goto(next, severity)
@@ -122,9 +121,6 @@ vim.keymap.set("n", "<leader>w<tab>", "<cmd>tabonly<cr>", { desc = "Close Other 
 vim.keymap.set({ "n", "x", "o" }, "s", function()
   require("flash").jump()
 end, { desc = "Flash" })
-
--- noice
-vim.keymap.set("n", "<leader>n", "<cmd>Noice history<cr>", { desc = "Notification History" })
 
 -- pickers
 vim.keymap.set("n", "<leader><space>", function()
@@ -240,7 +236,3 @@ vim.keymap.set("v", "<leader>jy", function()
 end, { desc = "[Y]ank selection with [R]elative path" })
 
 vim.keymap.set("n", "<leader>jW", "<cmd>noautocmd write<CR>", { desc = "Save without formatting" })
-
-vim.keymap.set("n", "<leader>cu", function()
-  require("undotree").open()
-end, { desc = "Undotree" })

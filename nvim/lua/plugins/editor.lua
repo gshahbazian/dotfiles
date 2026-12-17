@@ -1,33 +1,3 @@
-require("noice").setup({
-  lsp = {
-    override = {
-      ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-      ["vim.lsp.util.stylize_markdown"] = true,
-    },
-    hover = {
-      silent = true,
-      opts = {
-        border = {
-          style = "single",
-        },
-      },
-    },
-  },
-  cmdline = { enabled = false },
-  messages = { enabled = false },
-  notify = {
-    view = "mini",
-  },
-  views = {
-    mini = {
-      position = { row = -2 },
-    },
-  },
-  presets = {
-    lsp_doc_border = true,
-  },
-})
-
 require("which-key").setup({
   preset = "helix",
   icons = {
@@ -52,7 +22,6 @@ require("which-key").setup({
       { "]", group = "next" },
       { "g", group = "goto" },
       { "gr", group = "lsp" },
-      { "gs", group = "surround" },
       { "z", group = "fold" },
       {
         "<leader>b",
@@ -122,30 +91,6 @@ vim.api.nvim_create_autocmd("User", {
   callback = function()
     MiniFiles.set_bookmark("w", vim.fn.getcwd, { desc = "Working directory" })
   end,
-})
-
-require("blink.cmp").setup({
-  completion = {
-    menu = {
-      draw = { treesitter = { "lsp" } },
-    },
-    documentation = {
-      auto_show = true,
-      auto_show_delay_ms = 200,
-    },
-  },
-  cmdline = {
-    keymap = { preset = "cmdline" },
-    completion = {
-      list = { selection = { preselect = false } },
-      menu = {
-        auto_show = function()
-          return vim.fn.getcmdtype() == ":"
-        end,
-      },
-      ghost_text = { enabled = true },
-    },
-  },
 })
 
 require("gitsigns").setup({
@@ -256,8 +201,6 @@ hi.setup({
     },
   },
 })
-
-vim.cmd("packadd nvim.undotree")
 
 -- fix fff preview highlighting the matches
 local function fff_preview_hl()

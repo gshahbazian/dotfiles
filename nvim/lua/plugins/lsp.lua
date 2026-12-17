@@ -114,27 +114,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- default lsp keymaps listed here
     -- https://neovim.io/doc/user/lsp/#_global-defaults
-
-    vim.keymap.set("n", "<leader>cR", function()
-      Snacks.rename.rename_file()
-    end, { buffer = buf, desc = "Rename File", silent = true })
-    vim.keymap.set("n", "<leader>cl", function()
-      Snacks.picker.lsp_config()
-    end, { buffer = buf, desc = "Lsp Info", silent = true })
-
-    local function code_action(action)
-      return function()
-        vim.lsp.buf.code_action({
-          apply = true,
-          context = { only = { action }, diagnostics = {} },
-        })
-      end
-    end
-
-    vim.keymap.set("n", "<leader>co", code_action("source.organizeImports"), {
-      buffer = buf,
-      desc = "Organize Imports",
-      silent = true,
-    })
   end,
 })

@@ -27,8 +27,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 vim.pack.add({
-  "https://github.com/folke/snacks.nvim",
-  "https://github.com/nvim-mini/mini.nvim",
+  { src = "https://github.com/folke/snacks.nvim", version = vim.version.range("*") },
+  { src = "https://github.com/nvim-mini/mini.nvim", version = vim.version.range("*") },
 }, { load = true })
 
 require("config.colorscheme")
@@ -60,7 +60,6 @@ end)
 Config.now_if_args(function()
   vim.pack.add({
     -- lines
-    "https://github.com/akinsho/bufferline.nvim",
     "https://github.com/nvim-lualine/lualine.nvim",
 
     -- treesitter
@@ -74,7 +73,6 @@ Config.now_if_args(function()
     { src = "https://github.com/mason-org/mason-lspconfig.nvim", version = vim.version.range("*") },
 
     -- ft specific
-    "https://github.com/folke/lazydev.nvim",
     { src = "https://github.com/mrcjkb/rustaceanvim", version = vim.version.range("*") },
     "https://github.com/b0o/SchemaStore.nvim",
   })
@@ -97,14 +95,9 @@ Config.later(function()
   vim.pack.add({
     -- coding
     "https://github.com/folke/flash.nvim",
-    "https://github.com/folke/ts-comments.nvim",
 
     -- editor
-    "https://github.com/MunifTanjim/nui.nvim",
-    "https://github.com/folke/noice.nvim",
     "https://github.com/folke/which-key.nvim",
-    { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
-    "https://github.com/rafamadriz/friendly-snippets",
     { src = "https://github.com/lewis6991/gitsigns.nvim", version = vim.version.range("*") },
     "https://github.com/folke/persistence.nvim",
     { src = "https://github.com/dmtrKovalenko/fff.nvim", version = fff_stable },
