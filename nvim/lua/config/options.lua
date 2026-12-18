@@ -1,6 +1,10 @@
 vim.g.mapleader = " "
 
+vim.opt.autocomplete = true
+vim.opt.autocompletedelay = 150
 vim.opt.breakindent = true
+vim.opt.complete = { "o", ".^10", "w^5", "b^5" }
+vim.opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
 vim.opt.confirm = true
 vim.opt.cursorline = true
 vim.opt.expandtab = true
@@ -26,6 +30,9 @@ vim.opt.mouse = "a"
 vim.opt.mousescroll = "ver:1,hor:0"
 vim.opt.nrformats = "unsigned"
 vim.opt.number = true
+vim.opt.pumborder = "single"
+vim.opt.pumheight = 12
+vim.opt.pummaxwidth = 60
 vim.opt.ruler = false
 vim.opt.scrolloff = 99
 vim.opt.scrolloffpad = 1
@@ -47,6 +54,8 @@ vim.opt.timeoutlen = 300
 vim.opt.undofile = true
 vim.opt.updatetime = 300
 vim.opt.winborder = "single"
+vim.opt.wildmode = { "noselect:lastused", "full" }
+vim.opt.wildoptions = { "pum", "fuzzy" }
 vim.opt.wrap = false
 
 vim.g.clipboard = "osc52"

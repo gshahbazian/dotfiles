@@ -6,6 +6,11 @@ Snacks.setup({
   words = {},
   statuscolumn = {},
   lazygit = {
+    config = {
+      os = {
+        edit = [[nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}}]],
+      },
+    },
     theme = {
       [241] = { fg = "Special" },
       activeBorderColor = { fg = "MatchParen", bold = true },

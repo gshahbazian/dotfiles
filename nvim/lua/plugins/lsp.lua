@@ -88,6 +88,22 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return
     end
 
+    -- completion
+    if client:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, client.id, buf, {
+        autotrigger = true,
+        convert = function(item)
+          local kind = vim.lsp.protocol.CompletionItemKind[item.kind] or "Unknown"
+          local icon, hl = MiniIcons.get("lsp", kind)
+          return {
+            abbr = item.label:gsub("%b()", ""),
+            kind = icon .. " " .. kind,
+            kind_hlgroup = hl,
+          }
+        end,
+      })
+    end
+
     -- inlay hints
     if client:supports_method("textDocument/inlayHint") then
       if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buftype == "" then

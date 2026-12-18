@@ -7,6 +7,22 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
+-- autocomplete in the command line and search
+vim.api.nvim_create_autocmd("CmdlineChanged", {
+  pattern = { ":", "/", "?" },
+  callback = function()
+    vim.fn.wildtrigger()
+  end,
+})
+
+-- no insert autocomplete in picker prompts
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "snacks_picker_input", "fff_input" },
+  callback = function()
+    vim.opt_local.autocomplete = false
+  end,
+})
+
 -- go to last loc when opening a buffer
 vim.api.nvim_create_autocmd("BufReadPost", {
   callback = function(event)
@@ -45,11 +61,12 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- wrap in text filetypes
+-- wrap and no autocomplete in text filetypes
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "text", "gitcommit", "markdown" },
   callback = function()
     vim.opt_local.wrap = true
+    vim.opt_local.autocomplete = false
   end,
 })
 
