@@ -1,0 +1,117 @@
+# Spaceman configuration.
+version = 1
+
+[settings]
+menu_bar_font = "BerkeleyMono-Medium"
+menu_bar_font_size = 12
+focus_border_width = 3
+focus_border_color = "#FFFFFF"
+float_new_windows = true
+workspace_order = ["A", "S", "D", "F", "G"]
+single_window_max_width = 1920
+mouse_follows_focus = "window"
+trackpad_swipe_threshold = 6
+
+[settings.gaps]
+inner = 6
+top = 6
+bottom = 6
+left = 6
+right = 6
+
+[labs]
+focus_floating_windows = true
+window_overlay = true
+scratchpad = true
+swipe_scrub = true
+focus_border = true
+
+[[workspaces]]
+workspace = "A"
+monitor = "main"
+
+[[workspaces]]
+workspace = "S"
+monitor = "main"
+
+[[workspaces]]
+workspace = "D"
+monitor = "main"
+
+[[workspaces]]
+workspace = "F"
+monitor = "main"
+
+[[workspaces]]
+workspace = "G"
+monitor = "secondary"
+
+[[workspaces]]
+workspace = 5
+monitor = "secondary"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+title_contains = "Settings - "
+action = "float"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "tile"
+
+[[rules]]
+bundle_id = "com.google.Chrome"
+title_contains = "DevTools"
+action = "float"
+
+[[rules]]
+bundle_id = "com.google.Chrome"
+action = "tile"
+
+[[rules]]
+bundle_id = "com.t3tools.t3code"
+action = "tile"
+
+[shortcuts.bindings]
+"alt+shift+`" = "none"
+"ctrl+alt+shift+space" = "float"
+"alt+shift+space" = "none"
+"ctrl+alt+shift+w" = "fullscreen"
+"alt+`" = "none"
+"ctrl+alt+shift+b" = "balance"
+"ctrl+alt+shift+r" = "retile"
+"ctrl+alt+shift+o" = "focus recent --global"
+"ctrl+alt+shift+i" = "back-and-forth"
+"alt+tab" = "none"
+"alt+shift+tab" = "none"
+
+# Focus with Meh. Keep the default Option+Shift+H/J/K/L moves.
+"ctrl+alt+shift+h" = "focus left"
+"ctrl+alt+shift+j" = "focus down"
+"ctrl+alt+shift+k" = "focus up"
+"ctrl+alt+shift+l" = "focus right"
+
+# Switch workspaces with Meh.
+"ctrl+alt+shift+a" = "switch A"
+"ctrl+alt+shift+s" = "switch S"
+"ctrl+alt+shift+d" = "switch D"
+"ctrl+alt+shift+f" = "switch F"
+"ctrl+alt+shift+g" = "switch G"
+
+# Move to a workspace and follow the window.
+"alt+shift+a" = "move A --follow"
+"alt+shift+s" = "move S --follow"
+"alt+shift+d" = "move D --follow"
+"alt+shift+f" = "move F --follow"
+"alt+shift+g" = "move G --follow"
+
+# Release the original Option shortcuts.
+"alt+h" = "none"
+"alt+j" = "none"
+"alt+k" = "none"
+"alt+l" = "none"
+"alt+a" = "none"
+"alt+s" = "none"
+"alt+d" = "none"
+"alt+f" = "none"
+"alt+g" = "none"
