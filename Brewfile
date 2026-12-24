@@ -27,8 +27,6 @@ brew "git-delta"
 brew "git-lfs"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
-# Review-first terminal diff viewer for agent-authored changesets
-brew "hunk"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
@@ -51,8 +49,6 @@ brew "starship"
 brew "stylua"
 # Parser generator tool
 brew "tree-sitter-cli"
-# Blazing fast terminal file manager written in Rust, based on async I/O
-brew "yazi"
 # Programming language designed for robustness, optimality, and clarity
 brew "zig"
 # Shell extension to navigate your filesystem faster
