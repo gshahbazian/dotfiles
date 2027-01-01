@@ -2,8 +2,6 @@
 version = 1
 
 [settings]
-menu_bar_font = "BerkeleyMono-Medium"
-menu_bar_font_size = 12
 focus_border_width = 3
 focus_border_color = "#FFFFFF"
 float_new_windows = true
